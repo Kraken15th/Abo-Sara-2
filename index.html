@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منشر ملابس قابل للطي - حل ذكي لتجفيف الملابس</title>
+<meta name="description" content="منشر ملابس قابل للطي، موفر للمساحة ويتحمل وزن عالي. اطلب الآن!">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+      colors: {
+        sky: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1' }
+      }
+    }
+  }
+}
+</script>
+<style>
+*{font-family:'Cairo',sans-serif;scroll-behavior:smooth}
+.hero-overlay{background:linear-gradient(135deg,rgba(14,165,233,0.82),rgba(3,105,161,0.7))}
+.glass{background:rgba(255,255,255,0.15);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2)}
+.card-hover{transition:all .4s cubic-bezier(.4,0,.2,1)}
+.card-hover:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(14,165,233,0.15)}
+.slider-track{display:flex;gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1rem 0}
+.slider-track::-webkit-scrollbar{display:none}
+.slider-track>div{scroll-snap-align:center;flex:0 0 280px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float-anim{animation:float 3s ease-in-out infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.btn-pulse{position:relative;overflow:hidden}
+.btn-pulse::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);transform:translateX(-100%)}
+.btn-pulse:hover::after{animation:shimmer 1s forwards}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.wa-float{animation:waFloat 2s ease-in-out infinite}
+@keyframes waFloat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+input:focus,select:focus{outline:none;box-shadow:0 0 0 3px rgba(14,165,233,0.3)}
+</style>
+</head>
+<body class="bg-white text-gray-800">
+
+<!-- Navbar -->
+<nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+<div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+<h1 class="text-xl font-bold text-sky-600">منشر الملابس</h1>
+<div class="flex gap-4 text-sm font-semibold text-gray-600">
+<a href="#features" class="hover:text-sky-500 transition hidden sm:block">المميزات</a>
+<a href="#why" class="hover:text-sky-500 transition hidden sm:block">لماذا نحن</a>
+<a href="#order" class="bg-sky-500 text-white px-5 py-2 rounded-full hover:bg-sky-600 transition btn-pulse">اطلب الآن</a>
+</div>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16" id="hero">
+<img src="images/hero.png" alt="منشر ملابس" class="absolute inset-0 w-full h-full object-cover">
+<div class="hero-overlay absolute inset-0"></div>
+<div class="relative z-10 text-center px-4 max-w-3xl mx-auto">
+<div class="glass rounded-3xl p-8 md:p-12">
+<div class="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 text-white text-sm mb-6">
+<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+<span>الحل الأمثل لكل منزل</span>
+</div>
+<h2 class="text-3xl md:text-5xl font-black text-white leading-tight mb-6">حل ذكي لتجفيف<br>الملابس بسهولة</h2>
+<p class="text-sky-100 text-lg mb-8 leading-relaxed">منشر ملابس عملي، قابل للطي وموفر للمساحة. تصميم عصري يناسب كل المنازل</p>
+<a href="#order" class="inline-block bg-white text-sky-600 font-bold px-10 py-4 rounded-full text-lg hover:bg-sky-50 transition-all hover:shadow-xl hover:shadow-white/20 btn-pulse">اطلب الآن ←</a>
+</div>
+</div>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+<div class="w-6 h-10 border-2 border-white/50 rounded-full flex items-start justify-center p-1">
+<div class="w-1.5 h-3 bg-white rounded-full animate-bounce"></div>
+</div>
+</div>
+</section>
+
+<!-- Features Slider -->
+<section class="py-20 bg-gradient-to-b from-sky-50 to-white" id="features">
+<div class="max-w-6xl mx-auto px-4">
+<div class="text-center mb-12 fade-up">
+<span class="bg-sky-100 text-sky-600 px-4 py-1.5 rounded-full text-sm font-bold">المميزات</span>
+<h2 class="text-3xl md:text-4xl font-black mt-4 text-gray-800">ما يميّز منشرنا</h2>
+<div class="w-16 h-1 bg-sky-400 mx-auto mt-4 rounded-full"></div>
+</div>
+<div class="slider-track px-4" id="featSlider">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover min-w-[280px]">
+<img src="images/foldable.png" alt="قابل للطي" class="w-full h-48 object-cover">
+<div class="p-6 text-center">
+<div class="w-14 h-14 bg-sky-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+<svg class="w-7 h-7 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+</div>
+<h3 class="text-xl font-bold mb-2">قابل للطي</h3>
+<p class="text-gray-500 text-sm">يُطوى بسهولة ويُخزّن في أي مكان</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover min-w-[280px]">
+<img src="images/space-saving.png" alt="موفر للمساحة" class="w-full h-48 object-cover">
+<div class="p-6 text-center">
+<div class="w-14 h-14 bg-sky-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+<svg class="w-7 h-7 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+</div>
+<h3 class="text-xl font-bold mb-2">موفر للمساحة</h3>
+<p class="text-gray-500 text-sm">لا يأخذ مساحة كبيرة في منزلك</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover min-w-[280px]">
+<img src="images/heavy-duty.png" alt="يتحمل وزن عالي" class="w-full h-48 object-cover">
+<div class="p-6 text-center">
+<div class="w-14 h-14 bg-sky-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+<svg class="w-7 h-7 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+</div>
+<h3 class="text-xl font-bold mb-2">يتحمل وزن عالي</h3>
+<p class="text-gray-500 text-sm">مصنوع من مواد متينة وقوية</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover min-w-[280px]">
+<img src="images/all-homes.png" alt="مناسب لكل المنازل" class="w-full h-48 object-cover">
+<div class="p-6 text-center">
+<div class="w-14 h-14 bg-sky-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+<svg class="w-7 h-7 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+</div>
+<h3 class="text-xl font-bold mb-2">مناسب لكل المنازل</h3>
+<p class="text-gray-500 text-sm">تصميم عصري يتناسب مع أي ديكور</p>
+</div>
+</div>
+</div>
+<div class="flex justify-center gap-3 mt-8">
+<button onclick="scrollSlider(-1)" class="w-10 h-10 rounded-full bg-sky-100 text-sky-600 hover:bg-sky-200 transition flex items-center justify-center">→</button>
+<button onclick="scrollSlider(1)" class="w-10 h-10 rounded-full bg-sky-100 text-sky-600 hover:bg-sky-200 transition flex items-center justify-center">←</button>
+</div>
+</div>
+</section>
+
+<!-- Why Choose Section -->
+<section class="py-20 bg-white" id="why">
+<div class="max-w-6xl mx-auto px-4">
+<div class="text-center mb-14 fade-up">
+<span class="bg-sky-100 text-sky-600 px-4 py-1.5 rounded-full text-sm font-bold">لماذا نحن؟</span>
+<h2 class="text-3xl md:text-4xl font-black mt-4">لماذا تختار هذا المنتج؟</h2>
+<div class="w-16 h-1 bg-sky-400 mx-auto mt-4 rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="text-center p-8 rounded-2xl bg-gradient-to-b from-sky-50 to-white border border-sky-100 card-hover fade-up">
+<div class="w-16 h-16 bg-sky-500 rounded-2xl flex items-center justify-center mx-auto mb-5 float-anim">
+<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+</div>
+<h3 class="text-xl font-bold mb-3">سعر مناسب</h3>
+<p class="text-gray-500">جودة عالية بسعر لا يُقاوم مقارنة بالمنتجات الأخرى</p>
+</div>
+<div class="text-center p-8 rounded-2xl bg-gradient-to-b from-sky-50 to-white border border-sky-100 card-hover fade-up" style="transition-delay:.15s">
+<div class="w-16 h-16 bg-sky-500 rounded-2xl flex items-center justify-center mx-auto mb-5 float-anim" style="animation-delay:.5s">
+<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+</div>
+<h3 class="text-xl font-bold mb-3">سهل الاستخدام</h3>
+<p class="text-gray-500">فتح وطي بثوانٍ معدودة بدون أي أدوات</p>
+</div>
+<div class="text-center p-8 rounded-2xl bg-gradient-to-b from-sky-50 to-white border border-sky-100 card-hover fade-up" style="transition-delay:.3s">
+<div class="w-16 h-16 bg-sky-500 rounded-2xl flex items-center justify-center mx-auto mb-5 float-anim" style="animation-delay:1s">
+<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+</div>
+<h3 class="text-xl font-bold mb-3">ضمان الجودة</h3>
+<p class="text-gray-500">مواد متينة من الستانلس ستيل تدوم لسنوات طويلة</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Order Form -->
+<section class="py-20 bg-gradient-to-b from-sky-50 to-white" id="order">
+<div class="max-w-xl mx-auto px-4">
+<div class="text-center mb-10 fade-up">
+<span class="bg-sky-100 text-sky-600 px-4 py-1.5 rounded-full text-sm font-bold">اطلب الآن</span>
+<h2 class="text-3xl md:text-4xl font-black mt-4">اطلب منشرك الآن</h2>
+<p class="text-gray-500 mt-3">املأ البيانات وسنتواصل معك عبر واتساب</p>
+<div class="w-16 h-1 bg-sky-400 mx-auto mt-4 rounded-full"></div>
+</div>
+<form id="orderForm" class="bg-white rounded-3xl shadow-xl p-8 border border-sky-100 fade-up">
+<div class="space-y-5">
+<div>
+<label class="block text-sm font-bold text-gray-700 mb-2">الاسم الكامل</label>
+<input type="text" id="name" required placeholder="أدخل اسمك" class="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-sky-400 transition text-sm">
+</div>
+<div>
+<label class="block text-sm font-bold text-gray-700 mb-2">رقم الهاتف</label>
+<input type="tel" id="phone" required placeholder="05XXXXXXXX" class="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-sky-400 transition text-sm">
+</div>
+<div>
+<label class="block text-sm font-bold text-gray-700 mb-2">العنوان</label>
+<input type="text" id="address" required placeholder="المدينة - الحي - الشارع" class="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-sky-400 transition text-sm">
+</div>
+<div>
+<label class="block text-sm font-bold text-gray-700 mb-2">الكمية</label>
+<select id="qty" class="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-sky-400 transition text-sm">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+</div>
+</div>
+<button type="submit" class="w-full mt-8 bg-gradient-to-l from-sky-500 to-sky-600 text-white font-bold py-4 rounded-xl hover:from-sky-600 hover:to-sky-700 transition-all hover:shadow-lg hover:shadow-sky-200 btn-pulse text-lg flex items-center justify-center gap-2">
+<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.214l-.293-.175-2.868.852.852-2.868-.175-.293A8 8 0 1112 20z"/></svg>
+اطلب عبر واتساب
+</button>
+</form>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-400 py-10 text-center text-sm">
+<p>© 2026 منشر الملابس - جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- Sticky WhatsApp Button -->
+<a href="https://wa.me/966500000000" target="_blank" id="waBtn" class="fixed bottom-6 left-6 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-all wa-float hover:shadow-green-300/50 hover:shadow-xl">
+<svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+</a>
+
+<script>
+// Slider
+function scrollSlider(dir){
+  const s=document.getElementById('featSlider');
+  s.scrollBy({left:dir*300,behavior:'smooth'});
+}
+
+// Form submission -> WhatsApp
+document.getElementById('orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const n=document.getElementById('name').value;
+  const p=document.getElementById('phone').value;
+  const a=document.getElementById('address').value;
+  const q=document.getElementById('qty').value;
+  const msg=encodeURIComponent(`طلب منشر ملابس:\nالاسم: ${n}\nالهاتف: ${p}\nالعنوان: ${a}\nالكمية: ${q}`);
+  window.open(`https://wa.me/966500000000?text=${msg}`,'_blank');
+});
+
+// Scroll animations
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// Navbar scroll effect
+let last=0;
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  const y=window.scrollY;
+  if(y>100){nav.classList.add('shadow-md');nav.classList.remove('shadow-sm')}
+  else{nav.classList.remove('shadow-md');nav.classList.add('shadow-sm')}
+  last=y;
+});
+</script>
+</body>
+</html>
